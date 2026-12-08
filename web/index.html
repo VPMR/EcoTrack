@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrack | Carbon Footprint Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">🌱 EcoTrack</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#calculator">Calculator</a>
+        <a href="#results">Results</a>
+        <a href="#history">History</a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- HOME SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+            <span class="tag">🌍 MAKE EVERY ACTION COUNT</span>
+
+            <h1>Measure Your Impact.<br>
+                <span>Protect Our Planet.</span>
+            </h1>
+
+            <p>
+                Discover your carbon footprint, understand your
+                environmental impact and take small steps towards
+                a greener future.
+            </p>
+
+            <a href="#calculator" class="primary-btn">
+                Calculate My Footprint →
+            </a>
+        </div>
+
+        <div class="hero-icon">
+            🌎
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+    <section class="features">
+
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Energy</h3>
+            <p>Track your monthly electricity consumption.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🚗</div>
+            <h3>Transport</h3>
+            <p>Understand emissions from your travel habits.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🥗</div>
+            <h3>Food</h3>
+            <p>Explore the environmental impact of your diet.</p>
+        </div>
+
+    </section>
+
+
+    <!-- CALCULATOR SECTION -->
+    <section class="calculator-section" id="calculator">
+
+        <div class="section-heading">
+            <span class="tag">YOUR ENVIRONMENTAL IMPACT</span>
+            <h2>Carbon Footprint Calculator</h2>
+            <p>Enter your monthly activity details below.</p>
+        </div>
+
+        <form id="carbonForm">
+
+            <div class="input-card">
+
+                <h3>⚡ Electricity Usage</h3>
+
+                <label for="electricity">
+                    Monthly electricity consumption (kWh)
+                </label>
+
+                <input
+                    type="number"
+                    id="electricity"
+                    name="electricity"
+                    min="0"
+                    step="any"
+                    placeholder="Example: 150"
+                    required
+                >
+
+            </div>
+
+
+            <div class="input-card">
+
+                <h3>🚗 Petrol Consumption</h3>
+
+                <label for="petrol">
+                    Monthly petrol consumption (litres)
+                </label>
+
+                <input
+                    type="number"
+                    id="petrol"
+                    name="petrol"
+                    min="0"
+                    step="any"
+                    placeholder="Example: 20"
+                    required
+                >
+
+            </div>
+
+
+            <div class="input-card">
+
+                <h3>🚌 Public Transport</h3>
+
+                <label for="transport">
+                    Monthly bus travel distance (km)
+                </label>
+
+                <input
+                    type="number"
+                    id="transport"
+                    name="transport"
+                    min="0"
+                    step="any"
+                    placeholder="Example: 100"
+                    required
+                >
+
+            </div>
+
+
+            <div class="input-card">
+
+                <h3>🥗 Food Habits</h3>
+
+                <label for="diet">
+                    Select your regular diet
+                </label>
+
+                <select id="diet" name="diet" required>
+                    <option value="vegetarian">Vegetarian</option>
+                    <option value="mixed">Mixed Diet</option>
+                    <option value="non-vegetarian">
+                        Non-Vegetarian (meat-heavy)
+                    </option>
+                </select>
+
+            </div>
+
+
+            <button type="submit" class="calculate-btn" id="calculateBtn">
+                Calculate My Carbon Footprint 🌱
+            </button>
+
+            <p id="errorMessage" class="error-message"></p>
+
+        </form>
+
+    </section>
+
+
+    <!-- RESULTS SECTION -->
+    <section class="results-section" id="results" hidden>
+
+        <div class="section-heading">
+            <span class="tag">YOUR RESULTS</span>
+            <h2>Your Carbon Footprint</h2>
+            <p>Here is your estimated monthly environmental impact.</p>
+        </div>
+
+        <div class="total-card">
+
+            <p>Total Monthly Emissions</p>
+
+            <h1 id="totalEmission">0.00</h1>
+
+            <span>kg CO₂e / month</span>
+
+        </div>
+
+
+        <div class="breakdown-card">
+
+            <h3>Emission Breakdown</h3>
+
+            <div class="breakdown-item">
+                <div class="breakdown-heading">
+                    <span>⚡ Electricity</span>
+                    <strong id="electricityResult">0.00 kg</strong>
+                </div>
+
+                <div class="progress-bg">
+                    <div class="progress electricity-bar"
+                         id="electricityBar"></div>
+                </div>
+            </div>
+
+
+            <div class="breakdown-item">
+                <div class="breakdown-heading">
+                    <span>🚗 Petrol</span>
+                    <strong id="petrolResult">0.00 kg</strong>
+                </div>
+
+                <div class="progress-bg">
+                    <div class="progress petrol-bar"
+                         id="petrolBar"></div>
+                </div>
+            </div>
+
+
+            <div class="breakdown-item">
+                <div class="breakdown-heading">
+                    <span>🚌 Public Transport</span>
+                    <strong id="transportResult">0.00 kg</strong>
+                </div>
+
+                <div class="progress-bg">
+                    <div class="progress transport-bar"
+                         id="transportBar"></div>
+                </div>
+            </div>
+
+
+            <div class="breakdown-item">
+                <div class="breakdown-heading">
+                    <span>🥗 Food</span>
+                    <strong id="foodResult">0.00 kg</strong>
+                </div>
+
+                <div class="progress-bg">
+                    <div class="progress food-bar"
+                         id="foodBar"></div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="suggestion-card">
+
+            <h3>🌿 Your Green Recommendations</h3>
+
+            <div id="suggestions">
+                Calculate your footprint to receive recommendations.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HISTORY SECTION -->
+    <section class="history-section" id="history">
+
+        <div class="section-heading">
+            <span class="tag">TRACK YOUR PROGRESS</span>
+            <h2>Calculation History</h2>
+            <p>View your previously saved calculations.</p>
+        </div>
+
+        <div class="history-card">
+
+            <div class="history-header">
+                <h3>Previous Records</h3>
+
+                <button id="refreshHistory" class="secondary-btn">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Total Emissions</th>
+                            <th>Unit</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyBody">
+                        <tr>
+                            <td colspan="3">Loading history...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+    <section class="about-section">
+
+        <h2>Small Changes. Big Impact.</h2>
+
+        <p>
+            A sustainable future begins with awareness.
+            Understand your daily activities and make
+            environmentally responsible choices.
+        </p>
+
+    </section>
+
+</main>
+
+
+<footer>
+    <div class="logo">🌱 EcoTrack</div>
+
+    <p>Building a greener tomorrow, one step at a time.</p>
+
+    <p class="copyright">
+        © 2026 EcoTrack | Carbon Footprint Calculator
+    </p>
+</footer>
+
+</body>
+</html>
