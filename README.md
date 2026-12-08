@@ -2,6 +2,10 @@
 
 A web-based carbon footprint calculator that estimates monthly emissions from electricity, petrol, public transport and food habits.
 
+## Live Website
+
+https://ecotrack-msb7.onrender.com
+
 ## Main Features
 
 - Calculate an estimated monthly carbon footprint (kg CO₂e).
