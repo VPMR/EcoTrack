@@ -6,6 +6,7 @@ import java.net.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
@@ -107,7 +108,7 @@ public class Main {
             double f = CarbonCalculator.calculateFood(diet);
             double total = e + p + t + f;
 
-            String date = LocalDateTime.now().format(
+            String date = LocalDateTime.now(ZoneId.of("Asia/Kolkata")).format(
                     DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm"));
 
             String record = String.format(Locale.US,
