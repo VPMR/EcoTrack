@@ -1,0 +1,12 @@
+# Compiled Java files
+out/
+*.class
+
+# Saved calculations (created when the app runs)
+data/
+
+# Editor and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
